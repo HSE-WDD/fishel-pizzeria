@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Our Fabulous Menu!</h1>
+    <div class="menu-display">
+        {% for item in items %}
+            <div class="menu-item">
+                {% if item.get('on_special') %}
+                    <p class="special-item">{{ item.get('item') }}</p>
+                {% else %}
+                    <p>{{ item.get('item') }}</p>
+                {% endif %}
+                <p>${{ item.get('price') }}</p>
+            </div>
+        {% endfor %}
+    </div>
+
+{% endblock %}
